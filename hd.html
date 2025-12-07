@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aesthetic One-Page Template</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==============
+       VARIABLES & RESET
+       ============== */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #98a0b3;
+      --accent: #7c5cff;
+      --glass: rgba(255,255,255,0.06);
+      --radius-lg: 18px;
+      --radius-sm: 8px;
+      --max-width: 1100px;
+      --gap: 1.25rem;
+      --ff: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background: linear-gradient(180deg,#071022 0%, #071723 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    img{display:block;max-width:100%;height:auto}
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:2rem;
+    }
+
+    /* ==============
+       NAV
+       ============== */
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      padding:1rem 0;
+    }
+    .brand{
+      display:flex;
+      gap:.6rem;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo {
+      width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#5fd3ff);
+      display:inline-grid;place-items:center;font-weight:800;color:#071023;
+      box-shadow: 0 6px 20px rgba(124,92,255,0.18), inset 0 -4px 10px rgba(255,255,255,0.06);
+    }
+    nav ul{display:flex;gap:1rem;list-style:none;padding:0;margin:0}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+    nav a:hover{color:#fff}
+
+    /* Mobile menu */
+    .menu-toggle{display:none;background:transparent;border:0;color:var(--muted);font-size:1.1rem}
+
+    /* ==============
+       HERO
+       ============== */
+    .hero{
+      margin-top:1rem;
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      box-shadow: 0 15px 40px rgba(2,6,23,0.6);
+      position:relative;
+      background:linear-gradient(180deg, rgba(7,18,34,0.25), rgba(7,18,34,0.6));
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:1.5rem;
+      align-items:stretch;
+    }
+
+    .hero-left{
+      padding:3.2rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:1.25rem;
+    }
+
+    .eyebrow{font-weight:600;color:var(--accent);letter-spacing:0.08em}
+    h1{
+      margin:0;
+      font-size:2.2rem;
+      line-height:1.02;
+      letter-spacing:-0.02em;
+      font-weight:800;
+      background: linear-gradient(90deg,#fff, #e7edffcc);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    p.lead{color:var(--muted);margin:0;max-width:54ch}
+
+    .cta-row{display:flex;gap:1rem;margin-top:1rem}
+    .btn{
+      display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.05rem;border-radius:12px;
+      font-weight:700;border:0;cursor:pointer;text-decoration:none;
+      box-shadow: 0 8px 24px rgba(12,16,31,0.45);
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),#5fd3ff);
+      color:#071023;
+    }
+    .btn-ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)
+    }
+
+    /* hero image panel */
+    .hero-right{
+      position:relative;
+      overflow:hidden;
+      min-height:310px;
+    }
+    .hero-right .bg{
+      width:100%;height:100%;object-fit:cover;filter:contrast(1.02) saturate(1.04);
+      transform-origin:center center;display:block;
+    }
+    .hero-overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.0), rgba(2,6,23,0.5));
+      pointer-events:none;
+    }
+
+    /* ==============
+       FEATURES
+       ============== */
+    .features{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:var(--gap);
+      margin-top:1.75rem;
+    }
+    .card{
+      background:var(--card);
+      border-radius:14px;padding:1.1rem;
+      box-shadow: 0 8px 24px rgba(3,8,20,0.6);
+    }
+    .card h3{margin:0 0 .5rem 0;font-size:1.02rem}
+    .card p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* ==============
+       GALLERY
+       ============== */
+    .gallery{
+      margin-top:2rem;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .tile{
+      position:relative;border-radius:12px;overflow:hidden;min-height:150px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.05));
+      transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .3s;
+      cursor:pointer;
+    }
+    .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+    .tile:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+    .tile:hover img{transform:scale(1.06)}
+    .tile .caption{
+      position:absolute;left:12px;bottom:12px;color:#fff;font-weight:600;
+      text-shadow:0 6px 20px rgba(0,0,0,0.6);font-size:.95rem;
+    }
+
+    /* ==============
+       FOOTER
+       ============== */
+    footer{
+      margin-top:2.25rem;padding:1.6rem;border-radius:12px;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.01));
+      display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+      color:var(--muted);
+    }
+
+    /* ==============
+       RESPONSIVE
+       ============== */
+    @media (max-width:1024px){
+      .hero-grid{grid-template-columns:1fr 320px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:720px){
+      .container{padding:1.1rem}
+      nav ul{display:none}
+      .menu-toggle{display:inline-block}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-right{min-height:260px}
+      .features{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+
+    /* small pleasant entrance animation */
+    .fadein{animation:fadeUp .7s ease both}
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(10px)}
+      to{opacity:1;transform:none}
+    }
+
+    /* simple form styles */
+    .form-row{display:flex;gap:.75rem}
+    .input, textarea{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.75rem;border-radius:10px;color:inherit;width:100%;
+    }
+    textarea{min-height:90px;resize:vertical}
+    .small{font-size:.85rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav fadein" role="banner">
+      <a class="brand" href="#">
+        <div class="logo">A</div>
+        <div>
+          <div style="font-weight:800">Aesthetic</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:2px">design • visuals • calm</div>
+        </div>
+      </a>
+
+      <nav role="navigation" aria-label="Main nav">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#features">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero fadein" aria-label="Welcome">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="eyebrow">Beautiful by design</div>
+          <h1>Delightful, minimal web templates with calming imagery.</h1>
+          <p class="lead">A single-page starter with image-forward design. Swap images, tweak colors, and you're ready to ship a portfolio, landing page, or micro-site.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#work">Explore visuals →</a>
+            <a class="btn btn-ghost" href="#contact">Get a quote</a>
+          </div>
+
+          <div style="display:flex;gap:1rem;margin-top:1.1rem;align-items:center">
+            <div style="background:var(--glass);padding:.5rem;border-radius:10px;font-weight:700">Fast</div>
+            <div class="small">Responsive • Accessible • Easy to customize</div>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="false">
+          <!-- aesthetic image from Unsplash. Replace with your own. -->
+          <img class="bg" src="https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c3b3f0f5d3d7b1f65b8f83f8f1a1f56" alt="Aesthetic photo of light and texture">
+          <div class="hero-overlay"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="fadein" style="margin-top:1.6rem">
+      <div class="features">
+        <article class="card">
+          <h3>Photography-forward</h3>
+          <p>Large imagery supports storytelling — swap in your brand or Unsplash links to craft unique moods.</p>
+        </article>
+
+        <article class="card">
+          <h3>Refined typography</h3>
+          <p>Inter font with weight contrast creates a modern, friendly look with great readability.</p>
+        </article>
+
+        <article class="card">
+          <h3>Reusable sections</h3>
+          <p>Cards, gallery tiles and CTAs are modular — rearrange them to build landing pages fast.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="work" class="fadein" style="margin-top:1.75rem">
+      <h2 style="margin:0 0 .8rem 0">Gallery</h2>
+
+      <div class="gallery" aria-live="polite">
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop" alt="calm interior">
+          <figcaption class="caption">Calm Interior</figcaption>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop" alt="soft light">
+          <figcaption class="caption">Soft Light</figcaption>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=800&auto=format&fit=crop" alt="minimal desk">
+          <figcaption class="caption">Minimal Desk</figcaption>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=800&auto=format&fit=crop" alt="artful texture">
+          <figcaption class="caption">Artful Texture</figcaption>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop" alt="soft fabric">
+          <figcaption class="caption">Soft Fabric</figcaption>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=800&auto=format&fit=crop" alt="cozy corner">
+          <figcaption class="caption">Cozy Corner</figcaption>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop" alt="sunlit wall">
+          <figcaption class="caption">Sunlit Wall</figcaption>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://images.unsplash.com/photo-1472220625704-91e1462799b2?q=80&w=800&auto=format&fit=crop" alt="moody still life">
+          <figcaption class="caption">Moody Still</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fadein" style="margin-top:2rem">
+      <h2 style="margin:0 0 .6rem 0">Work with us</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:1rem">
+        <div class="card">
+          <p class="small">Tell us a bit about your project — we reply within a day.</p>
+          <form action="#" onsubmit="event.preventDefault(); alert('Form submitted (demo). Replace action with your endpoint)')">
+            <div style="margin-top:1rem">
+              <input class="input" type="text" name="name" placeholder="Your name" required />
+            </div>
+            <div style="margin-top:.75rem">
+              <input class="input" type="email" name="email" placeholder="Email" required />
+            </div>
+
+            <div style="margin-top:.75rem">
+              <textarea class="input" name="message" placeholder="Short description"></textarea>
+            </div>
+
+            <div style="margin-top:.8rem;display:flex;gap:.6rem;align-items:center">
+              <button class="btn btn-primary" type="submit">Send message</button>
+              <div class="small">Or email <a href="mailto:hello@aesthetic.example" style="color:var(--accent);text-decoration:none">hello@aesthetic.example</a></div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card" aria-label="Contact info">
+          <h3 style="margin-top:0">Quick info</h3>
+          <p class="small" style="margin-bottom:.6rem">We craft small, fast sites with a focus on imagery and typography. Pricing depends on scope — start with a one page design or a multi-section site.</p>
+
+          <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem">
+            <div class="small"><strong>Email:</strong> hello@aesthetic.example</div>
+            <div class="small"><strong>Location:</strong> Remote — based in India</div>
+            <div class="small"><strong>Turnaround:</strong> 1-2 weeks typical</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="fadein" role="contentinfo">
+      <div>© <strong>Aesthetic</strong> — made with ♥</div>
+      <div style="color:var(--muted)">Images: Unsplash • Replace with your own for license control</div>
+    </footer>
+  </div>
+
+  <script>
+    // small mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const navUL = document.querySelector('nav ul');
+    toggle?.addEventListener('click', () => {
+      const isOpen = navUL.style.display === 'flex';
+      navUL.style.display = isOpen ? 'none' : 'flex';
+      toggle.setAttribute('aria-expanded', !isOpen);
+    });
+  </script>
+</body>
+</html>
